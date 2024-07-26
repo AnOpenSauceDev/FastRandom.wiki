@@ -1,0 +1,14 @@
+Welcome to the Faster Random wiki!
+
+### General
+
+Faster Random is an optimization mod for 1.19+, supporting Fabric & Quilt (and technically NeoForge).
+
+Faster Random works by using Java 17's new `RandomGenerator` system, particularly `L64X128MixRandom`, which re-implements Random and CheckedRandom. Worldgen is used more often with the faster `Xoroshiro128PlusPlusRandom` generator built into minecraft, but still seems to be slower than the solution used by Faster Random. (I will try to look into this when I have the time).
+
+That being said, The base two randoms are used quite extensively within Minecraft, and Faster Random does seem to improve performance just looking at the numbers vs. Vanilla themselves.
+
+
+### Debugging/Benchmarking
+
+Faster Random can be benchmarked by running the `runTestMod` gradle task. Performance seems to be consistent between AMD CPUs. The benchmark data used in the graphic was taken on a 5700X, with 64GB of ram, and the results were consistently similar.
